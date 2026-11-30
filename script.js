@@ -10,6 +10,7 @@
   var T = typeof TITLE   !== "undefined" ? TITLE   : "";
   var E = typeof EVENTS  !== "undefined" ? EVENTS  : [];
   var S = typeof STORIES !== "undefined" ? STORIES : [];
+  var N = typeof NOW     !== "undefined" ? NOW     : [];
   var R = typeof SOURCES !== "undefined" ? SOURCES : [];
   var C = typeof COMICS  !== "undefined" ? COMICS  : [];
 
@@ -196,11 +197,106 @@
     update();
   }
 
-  /* ---------- build mini-stories grid ---------- */
-  var grid = $("story-grid");
-  if (grid) {
-    S.forEach(function (st, i) {
-      
+  /* =======================================================
+     FOOTPRINTS: a trail that weaves across the rail,
+     swinging out beside each clipping and crossing back
+     in the gaps. Each print appears as you scroll past it.
+     ======================================================= */
+  var timelineEl = document.querySelector(".timeline");
+  if (list && timelineEl && E.length) {
+    // boot print: rounded forefoot with tread bars cut out, a gap at the arch, a separate heel block
+    var FOOT_SVG =
+      '<svg viewBox="0 0 24 52" aria-hidden="true">' +
+        '<path fill-rule="evenodd" d="M4 14C4 6 8 2 12 2s8 4 8 12c0 6-2 10-3 14H7c-1-4-3-8-3-14z' +
+        'M6.500 8h11v1.600h-11z M5.800 13h12.400v1.600H5.800z M6 18h12v1.600H6z M6.800 23h10.400v1.600H6.800z"/>' +
+        '<path fill-rule="evenodd" d="M7 33h10l.5 11c0 4-2.500 6-5.500 6s-5.500-2-5.500-6z' +
+        'M8.500 38h7v1.600h-7z M8.500 43h7v1.600h-7z"/>' +
+      '</svg>';
+    var printsEl = div("prints");
+    printsEl.setAttribute("aria-hidden", "true");
+    timelineEl.insertBefore(printsEl, list);   // sits under the clippings
+    var prints = [];
+
+    var STEP = 50;   // distance between prints along the path (px)
+
+    function buildPrints() {
+      printsEl.innerHTML = "";
+      prints = [];
+      var rows = [].slice.call(list.children);
+      if (!rows.length) return;
+
+      var narrow = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+      var W = timelineEl.clientWidth;
+      var cx = narrow ? 18 : W / 2;                         // the rail
+      var swing = narrow ? 6 : 40;                          // how far the trail weaves off the rail (kept inside the gutter)
+      var H = timelineEl.clientHeight;
+
+      // waypoints [y, x-offset]: centred in each gap, swung out beside each clipping
+      var way = [[0, 0]];
+      rows.forEach(function (li, i) {
+        var top = li.offsetTop, bottom = top + li.offsetHeight;
+        var prevBottom = i ? rows[i - 1].offsetTop + rows[i - 1].offsetHeight : 0;
+        if (i) way.push([(prevBottom + top) / 2, 0]);
+        // article sits left on odd rows (i even), so the trail takes the empty right side
+        var side = (i % 2 === 0) ? 1 : -1;
+        way.push([(top + bottom) / 2, side * swing]);
+      });
+      var last = rows[rows.length - 1];
+      way.push([Math.min(last.offsetTop + last.offsetHeight + 18, H - 14), 0]);
+
+      // sample the path densely, then drop a print every STEP px of walking
+      var pts = [];
+      for (var k = 0; k < way.length - 1; k++) {
+        var a = way[k], b = way[k + 1], n = Math.max(2, Math.ceil((b[0] - a[0]) / 3));
+        for (var s = 0; s < n; s++) {
+          var t = s / n, e = 0.5 - 0.5 * Math.cos(Math.PI * t);   // ease so the trail curves smoothly
+          pts.push([cx + a[1] + (b[1] - a[1]) * e, a[0] + (b[0] - a[0]) * t]);
+        }
+      }
+      pts.push([cx + way[way.length - 1][1], way[way.length - 1][0]]);
+
+      var dist = STEP / 2, foot = 1, FOOT_OFFSET = narrow ? 5 : 11;
+      for (var q = 1; q < pts.length; q++) {
+        var dx = pts[q][0] - pts[q - 1][0], dy = pts[q][1] - pts[q - 1][1];
+        dist += Math.sqrt(dx * dx + dy * dy);
+        if (dist < STEP) continue;
+        dist = 0;
+        var ang = Math.atan2(dx, -dy);                       // heading, 0 = pointing up the page
+        var px = pts[q][0] + Math.cos(ang) * FOOT_OFFSET * foot;   // left/right foot, perpendicular to heading
+        var py = pts[q][1] + Math.sin(ang) * FOOT_OFFSET * foot;
+        var el = div("print");
+        el.style.setProperty("--x", px.toFixed(1) + "px");
+        el.style.setProperty("--y", py.toFixed(1) + "px");
+        el.style.setProperty("--r", (ang * 180 / Math.PI).toFixed(1) + "deg");
+        el.style.setProperty("--f", foot > 0 ? 1 : -1);      // mirror the left foot
+        el.innerHTML = FOOT_SVG;
+        printsEl.appendChild(el);
+        prints.push({ el: el, y: py });
+        foot = -foot;
+      }
+      revealPrints();
+    }
+
+    function revealPrints() {
+      var mid = window.innerHeight * 0.55 - timelineEl.getBoundingClientRect().top;
+      prints.forEach(function (p) { p.el.classList.toggle("show", p.y < mid); });
+    }
+
+    var pTick = false, pTimer;
+    window.addEventListener("scroll", function () {
+      if (!pTick) { pTick = true; requestAnimationFrame(function () { revealPrints(); pTick = false; }); }
+    }, { passive: true });
+    function schedulePrints() { clearTimeout(pTimer); pTimer = setTimeout(buildPrints, 150); }
+    window.addEventListener("resize", schedulePrints);
+    if ("ResizeObserver" in window) new ResizeObserver(schedulePrints).observe(timelineEl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPrints);
+    buildPrints();
+  }
+
+  /* ---------- build mini-stories + "where is he now?" grids ---------- */
+  function buildGrid(grid, items) {
+    if (!grid) return;
+    items.forEach(function (st, i) {
       var color = pickColor(st.color, i);
       var box = document.createElement("button");
       box.type = "button";
@@ -218,13 +314,15 @@
       t.className = "story-title";
       t.textContent = st.title;
       box.appendChild(t);
-      if (i === 0) box.classList.add("has-hint");
+      if (i === 0 && grid.id === "story-grid") box.classList.add("has-hint");
       box.addEventListener("click", function () {
         openNote({ title: st.title, text: st.text, image: st.image, caption: st.caption, color: color }, box);
       });
       grid.appendChild(box);
     });
   }
+  buildGrid($("story-grid"), S);
+  buildGrid($("now-grid"), N);
 
   /* ---------- build sources list (sources.html) ---------- */
   var srcList = $("source-list");
