@@ -134,9 +134,8 @@ var NOW = [
 var SOURCE_LEGEND_TITLE = "Legend";
 
 var SOURCE_TYPES = [
-  { id: "archive",   label: "Archival Records",            color: "yellow" },
-  { id: "newspaper", label: "Newspaper Articles",          color: "green"  },
-  { id: "scholarly", label: "Books & Scholarly Articles",  color: "blue"   },
+  { id: "archive",   label: "Primary sources",            color: "yellow" },
+  { id: "peer", label: "Peer-Reviewed Scholarly Secondary Sources",  color: "blue"   },
   { id: "web",       label: "Websites & Online Media",     color: "pink"   },
   { id: "personal",  label: "Personal & Course Materials", color: "orange" }
 ];
@@ -155,27 +154,27 @@ var SOURCES = [
   { title: "Burdell, George P., 1927 January 27", by: "Georgia Tech Archives Finding Aids", year: "1927", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/110247", note: "", type: "archive" },
   { title: "George P. Burdell rat cap, undated", by: "VAUA200-162, Box 1, Folder 19. Office of Institute Communications and Public Affairs (ICPA) Visual Materials, VAUA200. Archives and Special Collections, Library, Georgia Institute of Technology", year: "", url: "", note: "", type: "archive" },
   { title: "George P. Burdell’s rat cap, 2 books, undated", by: "Georgia Tech Library, Atlanta", year: "", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/11349", note: "", type: "archive" },
-  { title: "“‘George P.’ Strikes Again, Gives $12,480 to Furman.”", by: "The Technique, p. 1", year: "10 Oct. 1972", url: "https://repository.gatech.edu/atmire-ds/d20321fa-baff-48a5-848f-ca917d06f90e/page/1", note: "", type: "newspaper" },
-  { title: "“George P. Burdell Here, There and Everywhere.”", by: "Abigail Mathews, The Technique, p. 10", year: "8 Apr. 2022", url: "https://repository.gatech.edu/atmire-ds/6ac0efdb-cd1d-41a9-82f0-9b291efae820/page/7", note: "", type: "newspaper" },
-  { title: "“George P. Burdell Gets Publicity, Wife, New Job.”", by: "I. Reportum, The Technique, p. 5", year: "15 Feb. 1952", url: "https://repository.gatech.edu/atmire-ds/32936508-cc82-4e47-ac5c-7d6c55f26b55/page/5", note: "", type: "newspaper" },
-  { title: "“Burdell’s birthday bash becomes tradition.”", by: "Anthony Ritz, The Technique, pp. 11–13", year: "22 Sept. 2000", url: "https://repository.gatech.edu/atmire-ds/be44a605-d84f-49b3-a992-7d87d717f04a/page/11", note: "", type: "newspaper" },
+  { title: "“‘George P.’ Strikes Again, Gives $12,480 to Furman.”", by: "The Technique, p. 1", year: "10 Oct. 1972", url: "https://repository.gatech.edu/atmire-ds/d20321fa-baff-48a5-848f-ca917d06f90e/page/1", note: "", type: "archive" },
+  { title: "“George P. Burdell Here, There and Everywhere.”", by: "Abigail Mathews, The Technique, p. 10", year: "8 Apr. 2022", url: "https://repository.gatech.edu/atmire-ds/6ac0efdb-cd1d-41a9-82f0-9b291efae820/page/7", note: "", type: "archive" },
+  { title: "“George P. Burdell Gets Publicity, Wife, New Job.”", by: "I. Reportum, The Technique, p. 5", year: "15 Feb. 1952", url: "https://repository.gatech.edu/atmire-ds/32936508-cc82-4e47-ac5c-7d6c55f26b55/page/5", note: "", type: "archive" },
+  { title: "“Burdell’s birthday bash becomes tradition.”", by: "Anthony Ritz, The Technique, pp. 11–13", year: "22 Sept. 2000", url: "https://repository.gatech.edu/atmire-ds/be44a605-d84f-49b3-a992-7d87d717f04a/page/11", note: "", type: "archive" },
   { title: "Roper, Frank Edward, 2011 February 22", by: "Georgia Tech Archives Finding Aids", year: "2011", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/111036", note: "", type: "archive" },
   { title: "“Leslie, William Franklin, 2010 May 05.”", by: "Marilyn Somers, Georgia Tech Archives Finding Aids", year: "5 May 2010", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/110743", note: "", type: "archive" },
   { title: "Yellow Jacket Confidential, 1958–1970", by: "Yellow Jacket Confidential Newsletter, UP036. Archives and Special Collections, Library, Georgia Institute of Technology", year: "1958–1970", url: "", note: "", type: "archive" },
-  { title: "“THWG.”", by: "The Technique, vol. 73, no. 14. SMARTech, Georgia Tech Digital Repository", year: "25 Nov. 1987", url: "https://smartech.gatech.edu/", note: "", type: "newspaper" },
-  { title: "College Sports Traditions: Picking up Butch, Silent Night, and Hundreds of Others", by: "Stan Beck and Inc ebrary, The Scarecrow Press, Inc.", year: "2013", url: "http://prx.library.gatech.edu/login?url=http://site.ebrary.com/lib/gatech/docDetail.action?docID=10768646", note: "", type: "scholarly" },
-  { title: "“I’ll Be There for You: Generating Sustained Student Connectedness from the Beginning.”", by: "Student Success [Brisbane], vol. 16, no. 1, pp. 82–90", year: "Feb. 2025", url: "https://doi.org/10.5204/ssj.3527", note: "", type: "scholarly" },
-  { title: "“The Use of Ritual and Ceremony in Strengthening Institutional Affiliation among First-Year Students.”", by: "Michael J. Siegel, The Journal of College Orientation and Transition, vol. 15, no. 2, pp. 7–19", year: "Spring/Summer 2008", url: "https://doi.org/10.24926/jcotr.v15i2.2692", note: "", type: "scholarly" },
+  { title: "“THWG.”", by: "The Technique, vol. 73, no. 14. SMARTech, Georgia Tech Digital Repository", year: "25 Nov. 1987", url: "https://smartech.gatech.edu/", note: "", type: "archive" },
+  { title: "College Sports Traditions: Picking up Butch, Silent Night, and Hundreds of Others", by: "Stan Beck and Inc ebrary, The Scarecrow Press, Inc.", year: "2013", url: "http://prx.library.gatech.edu/login?url=http://site.ebrary.com/lib/gatech/docDetail.action?docID=10768646", note: "", type: "peer" },
+  { title: "“I’ll Be There for You: Generating Sustained Student Connectedness from the Beginning.”", by: "Student Success [Brisbane], vol. 16, no. 1, pp. 82–90", year: "Feb. 2025", url: "https://doi.org/10.5204/ssj.3527", note: "", type: "peer" },
+  { title: "“The Use of Ritual and Ceremony in Strengthening Institutional Affiliation among First-Year Students.”", by: "Michael J. Siegel, The Journal of College Orientation and Transition, vol. 15, no. 2, pp. 7–19", year: "Spring/Summer 2008", url: "https://doi.org/10.24926/jcotr.v15i2.2692", note: "", type: "peer" },
   { title: "“Monday and Wednesday Practice Attendance.”", by: "George Burdell, email (gtbandstaffassistants@gmail.com)", year: "", url: "", note: "", type: "personal" },
   { title: "George P Burdell (LinkedIn)", by: "George P. Burdell, LinkedIn", year: "2026", url: "https://www.linkedin.com/in/ramblingreckhelluvaengineer", note: "", type: "personal" },
-  { title: "“Corrigendum.”", by: "Simulation & Gaming, vol. 48, no. 4, p. 579", year: "2017", url: "https://doi.org/10.1177/1046878117725857", note: "", type: "scholarly" },
+  { title: "“Corrigendum.”", by: "Simulation & Gaming, vol. 48, no. 4, p. 579", year: "2017", url: "https://doi.org/10.1177/1046878117725857", note: "", type: "peer" },
   { title: "George P. Burdell", by: "Georgia Tech Alumni Association", year: "", url: "https://www.gtalumni.org/news/georgia-tech-traditions/george-p-burdell.html", note: "", type: "web" },
   { title: "“Obama Announces Student Bill of Rights at Georgia Tech on 3/10/15.”", by: "Georgia Tech, YouTube", year: "13 Mar. 2015", url: "https://www.youtube.com/watch?v=6JnnYymMs1I", note: "", type: "web" },
   { title: "Georgia Tech Traditions: George P. Burdell", by: "Georgia Tech Traditions", year: "", url: "https://www.traditions.gtorg.gatech.edu/gpb.html", note: "", type: "web" },
   { title: "“Person of the Year 2001 – TIME.”", by: "TIME.com", year: "2001", url: "https://content.time.com/time/specials/packages/completelist/0,29569,2020227,00.html", note: "", type: "web" },
   { title: "“Super Supporter Feature: A Donor Honoring George P. Burdell — Water for South Sudan.”", by: "Abdul Raheem, Water for South Sudan", year: "20 Dec. 2022", url: "https://www.waterforsouthsudan.org/blog/super-supporter-feature-a-donor-honoring-george-p-burdell", note: "", type: "web" },
   { title: "“Thermal Energy.”", by: "Emily Alicea, Canvas (PowerPoint presentation annotated by Emily Alicea)", year: "26 Oct. 2026", url: "https://canvas.gatech.edu/", note: "", type: "personal" },
-  { title: "“George P. Burdell the Spirit of Georgia Tech.”", by: "G. White, The Atlanta Constitution (ProQuest)", year: "13 Feb. 1977", url: "https://www.proquest.com/newspapers/george-p-burdell-spirit-georgia-tech/docview/1619673746/se-2", note: "", type: "newspaper" },
+  { title: "“George P. Burdell the Spirit of Georgia Tech.”", by: "G. White, The Atlanta Constitution (ProQuest)", year: "13 Feb. 1977", url: "https://www.proquest.com/newspapers/george-p-burdell-spirit-georgia-tech/docview/1619673746/se-2", note: "", type: "archive" },
 { title: "Icon Set", by: "FlatIcon", year: "2026", url: "https://www.flaticon.com", note: "", type: "web" }
 
 ];
