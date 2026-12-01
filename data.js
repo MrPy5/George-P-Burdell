@@ -175,8 +175,11 @@ var SOURCES = [
   { title: "“Person of the Year 2001 – TIME.”", by: "TIME.com", year: "2001", url: "https://content.time.com/time/specials/packages/completelist/0,29569,2020227,00.html", note: "", type: "web" },
   { title: "“Super Supporter Feature: A Donor Honoring George P. Burdell — Water for South Sudan.”", by: "Abdul Raheem, Water for South Sudan", year: "20 Dec. 2022", url: "https://www.waterforsouthsudan.org/blog/super-supporter-feature-a-donor-honoring-george-p-burdell", note: "", type: "web" },
   { title: "“Thermal Energy.”", by: "Emily Alicea, Canvas (PowerPoint presentation annotated by Emily Alicea)", year: "26 Oct. 2026", url: "https://canvas.gatech.edu/", note: "", type: "personal" },
-  { title: "“George P. Burdell the Spirit of Georgia Tech.”", by: "G. White, The Atlanta Constitution (ProQuest)", year: "13 Feb. 1977", url: "https://www.proquest.com/newspapers/george-p-burdell-spirit-georgia-tech/docview/1619673746/se-2", note: "", type: "newspaper" }
+  { title: "“George P. Burdell the Spirit of Georgia Tech.”", by: "G. White, The Atlanta Constitution (ProQuest)", year: "13 Feb. 1977", url: "https://www.proquest.com/newspapers/george-p-burdell-spirit-georgia-tech/docview/1619673746/se-2", note: "", type: "newspaper" },
+{ title: "Icon Set", by: "FlatIcon", year: "2026", url: "https://www.flaticon.com", note: "", type: "web" }
+
 ];
+
 
 /* ---------------------------------------------------------
    SIDE-COLUMN COMICS
