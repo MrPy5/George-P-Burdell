@@ -170,7 +170,7 @@ var SOURCES = [
   { title: "Icon Set", by: "FlatIcon", year: "2026", url: "https://www.flaticon.com", note: "", type: "web" },
   { title: "“I’ll Be There for You: Generating Sustained Student Connectedness from the Beginning.”", by: "Student Success [Brisbane], vol. 16, no. 1, pp. 82–90", year: "Feb. 2025", url: "https://doi.org/10.5204/ssj.3527", note: "", type: "peer" },
   { title: "“Leslie, William Franklin, 2010 May 05.”", by: "Marilyn Somers, Georgia Tech Archives Finding Aids", year: "5 May 2010", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/110743", note: "", type: "archive" },
-  { title: "“Monday and Wednesday Practice Attendance.”", by: "George Burdell, email (gtbandstaffassistants@gmail.com)", year: "", url: "", note: "", type: "personal" },
+  { title: "“Monday and Wednesday Practice Attendance.”", by: "George Burdell, email (gtbandstaffassistants@gmail.com)", year: "3 Sep. 2026", url: "", note: "", type: "personal" },
   { title: "“Obama Announces Student Bill of Rights at Georgia Tech on 3/10/15.”", by: "Georgia Tech, YouTube", year: "13 Mar. 2015", url: "https://www.youtube.com/watch?v=6JnnYymMs1I", note: "", type: "web" },
   { title: "Outside of Burdell’s Office", by: "Aiden Pierce", year: "2026", url: "", note: "", type: "personal" },
   { title: "President Barack Obama", by: "Curtis Compton, The Atlanta Journal-Constitution", year: "2015", url: "https://www.ajc.com/news/local/photos-president-obama-visit-atlanta/wqPc4Ef0bAYqVc7XhCLYNM/", note: "", type: "web" },
