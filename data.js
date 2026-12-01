@@ -95,6 +95,7 @@ var EVENTS = [
    --------------------------------------------------------- */
 var STORIES = [
   { title: "Burdell’s Birthday Parties",   text: "Occasionally, students and organizations at Tech throw a birthday party for Burdell. At these parties students honor Burdell in various ways. At one party, they had a giant cake, they gave a presentation about Burdell’s life, and then participated in silly games and contests, such as a pie throwing contest and a phone booth stuffing contest. Although Burdell’s birthday is most widely recognized to be on April 1, the first birthday party ever thrown for Burdell was on September 15, 2000. This party brought lots of people together, as it was only made possible with the combined efforts of several groups, including Presidents’ Council, the Student Center, the Ramblin’ Reck Club, the Alumni Association, the bookstore, Campus Optical, Junior’s, dining services, and the Georgia Tech Band and Cheerleaders. Chris Young, the Master of Ceremonies of this event, stated that a large part of the reason for hosting this event was to create a sense of community at Tech.", icon: "https://uxwing.com/wp-content/themes/uxwing/download/festival-culture-religion/birthday-icon.png", image: "birthday.png", caption: "Burdell's birthday cake" },
+{ title: "Interveiws",   text: "In 2010 and 2011, Marilyn Somers conducted interviews with two alumni, Frank Edward Roper and William Franklin Leslie, who knew Burdell. William Franklin Leslie walked across the stage for Burdell at graduation in 1957. When it was his turn to walk at graduation, he was supposed to give the card with his name to the person who reads off the names. Leslie had both his and Burdell’s name cards, and he was originally going to ask at the end of graduation if they would let Burdell walk across the stage. Instead, he accidentally gave the card reader Burdell’s card instead of his own when it was his turn to walk. Frank Edward Roper was a friend of Leslie’s. In Roper’s interview, he said that one day, he got together with Leslie and their other friend, Dick Manley, and had the idea to enroll Burdell in every single class. He didn’t explain how they carried it out, but he said that it was Dick Manley who managed to enroll Burdell in every class Georgia Tech offered that year.", icon: "interview.png", image: "interviewpic.png", caption: "Alumni that started the Burdell legend." },
   { title: "Burdell’s RAT Cap",   text: "George P. Burdell’s RAT cap tells a story about what he was up to long ago. Based on the football scores visible on the cap, this RAT cap was most likely from the year 1974. The front of the cap shows that Burdell’s hometown is the fictional city of Techville, and that when he made this RAT cap, he was an electrical engineer (one of the many degrees he has earned in his time at Tech). There is a black ring around the button on top of the cap, which indicates that Burdell has completed a co-op. In the second photo, the RAT cap is sitting on top of two books: a biography of Georgia Tech, and a book about statistics. These books were most likely what Burdell was reading at the time.", icon: "cap.png", image: "burdell2.png", caption: "Burdell’s RAT cap" },
   { title: "Burdell Was Here Instagram Filter", text: "One way students at Georgia Tech keep the tradition of Burdell alive is by either writing or photoshopping the phrase “Burdell was here” in various places both on and off Tech Campus. In 2022, Scott Dinerman, creative director for the GT Alumni Association, and Marvin Crumbs, fourth-year CM major, worked together to create an Instagram filter that uses augmented reality to put the words “Burdell was here” onto any flat surface. They released the filter on April 1 to honor Burdell’s birthday. This filter made it even easier for people to take Burdell with them wherever they go. While he was talking about why he wanted to make the filter, Scott Dinerman said “Burdell is all of us. It’s just a fun way to create community among students, current students and former students, because we’ve all been there. We all know what it’s like to pull all-nighters and hope that you pass and go to labs and job-hunting.”", icon: "instagram.png", image: "", caption: "", color: "green" },
   { title: "Burdell Cannot Die",  text: "On the 12th of Never, Marilyn Somers conducted an interview with George P. Burdell to learn more about his life and stories. The transcript and recording of the interview will not be made available to the public until Burdell’s death, but there is a freely accessible summary of the interview. In his interview, Burdell shares that in his early life, he went to Joseph Lamar Elementary School, and then got his secondary education at Richmond Academy. In 2002, some researchers at Tech who were friends with Burdell discovered a way to alter one of his chromosomes so that his body would no longer age. The researchers successfully made Burdell immortal, but they destroyed their work shortly after. Burdell said that he plans to continue to spend his life working to further improve Georgia Tech’s reputation.", icon: "grave.png", image: "", caption: "" },
@@ -122,15 +123,59 @@ var NOW = [
 ];
 
 /* ---------------------------------------------------------
+   SOURCE TYPES / LEGEND (shown at the bottom of sources.html)
+   Each source below has a  type  that matches an  id  here.
+   id    : short name used in the sources (type: "newspaper")
+   label : the legend title people read. Edit these freely.
+   color : the highlight color on the source, matching the sticky
+           notes. Choose from: "yellow", "green", "blue", "pink",
+           "orange".
+   --------------------------------------------------------- */
+var SOURCE_LEGEND_TITLE = "Legend";
+
+var SOURCE_TYPES = [
+  { id: "archive",   label: "Archival Records",            color: "yellow" },
+  { id: "newspaper", label: "Newspaper Articles",          color: "green"  },
+  { id: "scholarly", label: "Books & Scholarly Articles",  color: "blue"   },
+  { id: "web",       label: "Websites & Online Media",     color: "pink"   },
+  { id: "personal",  label: "Personal & Course Materials", color: "orange" }
+];
+
+/* ---------------------------------------------------------
    SOURCES (shown on sources.html)
    title : name of the book, article, or page
    by    : author or publication
-   year  : (optional)
+   year  : (optional) year or date
    url   : (optional) link, must start with http:// or https://
    note  : (optional) what you used it for
+   type  : which SOURCE_TYPES id this is (sets the highlight)
    --------------------------------------------------------- */
 var SOURCES = [
-  { title: "Title", by: "Author", year: "2000", url: "https://example.com", note: "Notes" }
+  { title: "Certificate, George P. Burdell, Undated", by: "Georgia Tech Archives Finding Aids", year: "", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/11350", note: "", type: "archive" },
+  { title: "Burdell, George P., 1927 January 27", by: "Georgia Tech Archives Finding Aids", year: "1927", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/110247", note: "", type: "archive" },
+  { title: "George P. Burdell rat cap, undated", by: "VAUA200-162, Box 1, Folder 19. Office of Institute Communications and Public Affairs (ICPA) Visual Materials, VAUA200. Archives and Special Collections, Library, Georgia Institute of Technology", year: "", url: "", note: "", type: "archive" },
+  { title: "George P. Burdell’s rat cap, 2 books, undated", by: "Georgia Tech Library, Atlanta", year: "", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/11349", note: "", type: "archive" },
+  { title: "“‘George P.’ Strikes Again, Gives $12,480 to Furman.”", by: "The Technique, p. 1", year: "10 Oct. 1972", url: "https://repository.gatech.edu/atmire-ds/d20321fa-baff-48a5-848f-ca917d06f90e/page/1", note: "", type: "newspaper" },
+  { title: "“George P. Burdell Here, There and Everywhere.”", by: "Abigail Mathews, The Technique, p. 10", year: "8 Apr. 2022", url: "https://repository.gatech.edu/atmire-ds/6ac0efdb-cd1d-41a9-82f0-9b291efae820/page/7", note: "", type: "newspaper" },
+  { title: "“George P. Burdell Gets Publicity, Wife, New Job.”", by: "I. Reportum, The Technique, p. 5", year: "15 Feb. 1952", url: "https://repository.gatech.edu/atmire-ds/32936508-cc82-4e47-ac5c-7d6c55f26b55/page/5", note: "", type: "newspaper" },
+  { title: "“Burdell’s birthday bash becomes tradition.”", by: "Anthony Ritz, The Technique, pp. 11–13", year: "22 Sept. 2000", url: "https://repository.gatech.edu/atmire-ds/be44a605-d84f-49b3-a992-7d87d717f04a/page/11", note: "", type: "newspaper" },
+  { title: "Roper, Frank Edward, 2011 February 22", by: "Georgia Tech Archives Finding Aids", year: "2011", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/111036", note: "", type: "archive" },
+  { title: "“Leslie, William Franklin, 2010 May 05.”", by: "Marilyn Somers, Georgia Tech Archives Finding Aids", year: "5 May 2010", url: "https://finding-aids.library.gatech.edu/repositories/2/archival_objects/110743", note: "", type: "archive" },
+  { title: "Yellow Jacket Confidential, 1958–1970", by: "Yellow Jacket Confidential Newsletter, UP036. Archives and Special Collections, Library, Georgia Institute of Technology", year: "1958–1970", url: "", note: "", type: "archive" },
+  { title: "“THWG.”", by: "The Technique, vol. 73, no. 14. SMARTech, Georgia Tech Digital Repository", year: "25 Nov. 1987", url: "https://smartech.gatech.edu/", note: "", type: "newspaper" },
+  { title: "College Sports Traditions: Picking up Butch, Silent Night, and Hundreds of Others", by: "Stan Beck and Inc ebrary, The Scarecrow Press, Inc.", year: "2013", url: "http://prx.library.gatech.edu/login?url=http://site.ebrary.com/lib/gatech/docDetail.action?docID=10768646", note: "", type: "scholarly" },
+  { title: "“I’ll Be There for You: Generating Sustained Student Connectedness from the Beginning.”", by: "Student Success [Brisbane], vol. 16, no. 1, pp. 82–90", year: "Feb. 2025", url: "https://doi.org/10.5204/ssj.3527", note: "", type: "scholarly" },
+  { title: "“The Use of Ritual and Ceremony in Strengthening Institutional Affiliation among First-Year Students.”", by: "Michael J. Siegel, The Journal of College Orientation and Transition, vol. 15, no. 2, pp. 7–19", year: "Spring/Summer 2008", url: "https://doi.org/10.24926/jcotr.v15i2.2692", note: "", type: "scholarly" },
+  { title: "“Monday and Wednesday Practice Attendance.”", by: "George Burdell, email (gtbandstaffassistants@gmail.com)", year: "", url: "", note: "", type: "personal" },
+  { title: "George P Burdell (LinkedIn)", by: "George P. Burdell, LinkedIn", year: "2026", url: "https://www.linkedin.com/in/ramblingreckhelluvaengineer", note: "", type: "personal" },
+  { title: "“Corrigendum.”", by: "Simulation & Gaming, vol. 48, no. 4, p. 579", year: "2017", url: "https://doi.org/10.1177/1046878117725857", note: "", type: "scholarly" },
+  { title: "George P. Burdell", by: "Georgia Tech Alumni Association", year: "", url: "https://www.gtalumni.org/news/georgia-tech-traditions/george-p-burdell.html", note: "", type: "web" },
+  { title: "“Obama Announces Student Bill of Rights at Georgia Tech on 3/10/15.”", by: "Georgia Tech, YouTube", year: "13 Mar. 2015", url: "https://www.youtube.com/watch?v=6JnnYymMs1I", note: "", type: "web" },
+  { title: "Georgia Tech Traditions: George P. Burdell", by: "Georgia Tech Traditions", year: "", url: "https://www.traditions.gtorg.gatech.edu/gpb.html", note: "", type: "web" },
+  { title: "“Person of the Year 2001 – TIME.”", by: "TIME.com", year: "2001", url: "https://content.time.com/time/specials/packages/completelist/0,29569,2020227,00.html", note: "", type: "web" },
+  { title: "“Super Supporter Feature: A Donor Honoring George P. Burdell — Water for South Sudan.”", by: "Abdul Raheem, Water for South Sudan", year: "20 Dec. 2022", url: "https://www.waterforsouthsudan.org/blog/super-supporter-feature-a-donor-honoring-george-p-burdell", note: "", type: "web" },
+  { title: "“Thermal Energy.”", by: "Emily Alicea, Canvas (PowerPoint presentation annotated by Emily Alicea)", year: "26 Oct. 2026", url: "https://canvas.gatech.edu/", note: "", type: "personal" },
+  { title: "“George P. Burdell the Spirit of Georgia Tech.”", by: "G. White, The Atlanta Constitution (ProQuest)", year: "13 Feb. 1977", url: "https://www.proquest.com/newspapers/george-p-burdell-spirit-georgia-tech/docview/1619673746/se-2", note: "", type: "newspaper" }
 ];
 
 /* ---------------------------------------------------------

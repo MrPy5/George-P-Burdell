@@ -13,6 +13,8 @@
   var N = typeof NOW     !== "undefined" ? NOW     : [];
   var R = typeof SOURCES !== "undefined" ? SOURCES : [];
   var C = typeof COMICS  !== "undefined" ? COMICS  : [];
+  var TYPES  = typeof SOURCE_TYPES !== "undefined" ? SOURCE_TYPES : [];
+  var LEGEND = typeof SOURCE_LEGEND_TITLE !== "undefined" ? SOURCE_LEGEND_TITLE : "Legend";
 
   function $(id) { return document.getElementById(id); }
   function div(cls) { var d = document.createElement("div"); d.className = cls; return d; }
@@ -324,13 +326,26 @@
   buildGrid($("story-grid"), S);
   buildGrid($("now-grid"), N);
 
-  /* ---------- build sources list (sources.html) ---------- */
+  /* ---------- build sources list + legend (sources.html) ---------- */
   var srcList = $("source-list");
   if (srcList) {
+    var typeById = {};
+    TYPES.forEach(function (t) { typeById[t.id] = t; });
+
     R.forEach(function (s) {
       var li = document.createElement("li");
       li.className = "source";
-      var h = document.createElement("h3"); h.textContent = s.title;
+      var h = document.createElement("h3");
+      var t = typeById[s.type];
+      if (t) {
+        var hl = document.createElement("span");
+        hl.className = "hl hl-" + (t.color || "yellow");
+        hl.textContent = s.title;
+        h.appendChild(hl);
+        li.setAttribute("data-type", t.id);
+      } else {
+        h.textContent = s.title;
+      }
       li.appendChild(h);
       var by = [s.by, s.year].filter(Boolean).join(", ");
       if (by) { var b = document.createElement("p"); b.className = "source-by"; b.textContent = by; li.appendChild(b); }
@@ -342,6 +357,37 @@
       }
       srcList.appendChild(li);
     });
+
+    if (TYPES.length) {
+      var legend = $("source-legend");
+      if (!legend) {
+        legend = document.createElement("div");
+        legend.id = "source-legend";
+        srcList.parentNode.appendChild(legend);
+      }
+      legend.className = "legend";
+      legend.innerHTML = "";
+      if (LEGEND) {
+        var lh = document.createElement("h2");
+        lh.className = "legend-head";
+        lh.textContent = LEGEND;
+        legend.appendChild(lh);
+      }
+      var ul = document.createElement("ul");
+      ul.className = "legend-list";
+      TYPES.forEach(function (t) {
+        var item = document.createElement("li");
+        var sw = document.createElement("span");
+        sw.className = "legend-swatch hl-" + (t.color || "yellow");
+        sw.setAttribute("aria-hidden", "true");
+        var lab = document.createElement("span");
+        lab.textContent = t.label;
+        item.appendChild(sw);
+        item.appendChild(lab);
+        ul.appendChild(item);
+      });
+      legend.appendChild(ul);
+    }
   }
 
   /* =======================================================
