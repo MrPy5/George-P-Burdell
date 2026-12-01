@@ -135,7 +135,7 @@ var SOURCE_LEGEND_TITLE = "Legend";
 
 var SOURCE_TYPES = [
   { id: "archive",   label: "Primary sources",            color: "yellow" },
-  { id: "peer", label: "Peer-Reviewed Scholarly Secondary Sources",  color: "blue"   },
+  { id: "peer", label: "Peer Reviewed Scholarly Secondary Sources",  color: "blue"   },
   { id: "web",       label: "Websites & Online Media",     color: "pink"   },
   { id: "personal",  label: "Personal & Course Materials", color: "orange" }
 ];
